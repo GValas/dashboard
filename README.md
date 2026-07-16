@@ -41,6 +41,17 @@ Le port se change avec la variable d'environnement `PORT` :
 PORT=8080 npm start
 ```
 
+## Accès depuis un téléphone
+
+L'interface est responsive (colonnes secondaires masquées, tuiles compactes,
+graphique tactile). Pour y accéder depuis votre téléphone :
+
+1. Téléphone et ordinateur sur le **même réseau Wi-Fi** ;
+2. Lancez `npm start` — le serveur affiche l'URL réseau, par exemple
+   `http://192.168.1.24:3000` ;
+3. Ouvrez cette URL dans le navigateur du téléphone (autorisez le port 3000
+   dans le pare-feu si besoin).
+
 ## Source de données
 
 Les cours proviennent de l'API publique non officielle de Yahoo Finance

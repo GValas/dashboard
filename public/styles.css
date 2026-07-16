@@ -16,6 +16,7 @@
   --delta-down: #d03b3b;
   --accent: #2a78d6;
   --wash: rgba(42, 120, 214, 0.08);
+  --wash-solid: #ebf1f8;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -35,6 +36,7 @@
     --delta-down: #e66767;
     --accent: #3987e5;
     --wash: rgba(57, 135, 229, 0.14);
+    --wash-solid: #1e2936;
   }
 }
 :root[data-theme="dark"] {
@@ -54,6 +56,7 @@
   --delta-down: #e66767;
   --accent: #3987e5;
   --wash: rgba(57, 135, 229, 0.14);
+  --wash-solid: #1e2936;
 }
 
 /* ---------------------------------------------------------------- base */
@@ -278,3 +281,51 @@ dialog input:focus, dialog select:focus {
 }
 .search-results button:hover { background: var(--wash); }
 .search-results .sr-meta { color: var(--text-muted); font-size: 11px; }
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width: 700px) {
+  main { padding: 12px 10px 40px; gap: 12px; }
+
+  .topbar { padding: 10px 12px; flex-wrap: wrap; row-gap: 6px; }
+  .topbar h1 { font-size: 16px; }
+  .refresh-info { display: none; }
+  .live-badge { font-size: 11px; padding: 2px 8px; }
+
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tile { padding: 10px 12px; }
+  .tile-value { font-size: 19px; }
+  .tile-sub { font-size: 11px; }
+
+  .card { padding: 12px; }
+  #chart { height: 230px; }
+  .chart-price { font-size: 18px; }
+  .range-picker { flex-wrap: wrap; }
+  .range-picker button { padding: 6px 10px; }
+
+  /* Tableau : on masque les colonnes secondaires, le reste défile si besoin,
+     et la colonne Symbole reste visible pendant le défilement horizontal. */
+  .col-hide-sm { display: none; }
+  th, td { padding: 8px 7px; }
+  .row-actions button { padding: 6px 8px; font-size: 15px; }
+  #positions-table th:first-child,
+  #positions-table td:first-child {
+    position: sticky; left: 0; z-index: 2;
+    background: var(--surface-1);
+  }
+  #positions-table tbody tr:hover td:first-child,
+  #positions-table tbody tr.selected td:first-child {
+    background: var(--wash-solid);
+  }
+  #positions-table tbody tr.selected td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  dialog input, dialog select { padding: 9px 10px; }
+}
+
+@media (max-width: 420px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .tile-value { font-size: 17px; }
+  .col-hide-xs { display: none; }
+}

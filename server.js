@@ -3,6 +3,7 @@
 
 const http = require('node:http');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 
 const market = require('./src/market');
@@ -137,6 +138,14 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
-  console.log(`Dashboard portefeuille : http://localhost:${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Dashboard portefeuille :`);
+  console.log(`  Local   → http://localhost:${PORT}`);
+  for (const ifaces of Object.values(os.networkInterfaces())) {
+    for (const iface of ifaces ?? []) {
+      if (iface.family === 'IPv4' && !iface.internal) {
+        console.log(`  Réseau  → http://${iface.address}:${PORT}  (téléphone sur le même Wi-Fi)`);
+      }
+    }
+  }
 });

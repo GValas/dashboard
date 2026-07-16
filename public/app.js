@@ -239,14 +239,14 @@ function renderTable() {
 
     tr.innerHTML = `
       <td><span class="sym">${pos.symbol}</span><span class="sub">${escapeHtml(pos.name)}</span></td>
-      <td><span class="type-chip"><span class="dot" style="background:${TYPE_COLORS[pos.type]}"></span>${TYPE_LABELS[pos.type] ?? pos.type}</span></td>
-      <td class="num">${fmtQty.format(pos.quantity)}${mult}</td>
-      <td class="num">${fmtNative(pos.avgPrice, r.currency)}</td>
-      <td class="num">${r.price != null ? fmtNative(r.price, r.currency) : '—'}</td>
+      <td class="col-hide-sm"><span class="type-chip"><span class="dot" style="background:${TYPE_COLORS[pos.type]}"></span>${TYPE_LABELS[pos.type] ?? pos.type}</span></td>
+      <td class="num col-hide-xs">${fmtQty.format(pos.quantity)}${mult}</td>
+      <td class="num col-hide-sm">${fmtNative(pos.avgPrice, r.currency)}</td>
+      <td class="num col-hide-xs">${r.price != null ? fmtNative(r.price, r.currency) : '—'}</td>
       <td class="num ${deltaClass(dayPct ?? 0)}">${dayPct != null ? signed(fmtPct.format(dayPct) + ' %', dayPct) : '—'}</td>
       <td class="num">${r.value != null ? fmtEUR.format(r.value) : '—'}</td>
       <td class="num ${deltaClass(r.pnl ?? 0)}">${r.pnl != null ? signed(fmtEURfine.format(r.pnl), r.pnl) : '—'}${pnlPct != null ? `<span class="sub">${signed(fmtPct.format(pnlPct) + ' %', pnlPct)}</span>` : ''}</td>
-      <td class="num">${weight != null ? fmtPct.format(weight) + ' %' : '—'}</td>
+      <td class="num col-hide-sm">${weight != null ? fmtPct.format(weight) + ' %' : '—'}</td>
       <td><div class="row-actions">
         <button data-action="edit" title="Modifier">✎</button>
         <button data-action="delete" title="Supprimer">✕</button>
@@ -334,8 +334,8 @@ function renderChart() {
   tooltip.hidden = true;
 
   const wrap = $('chart-wrap');
-  const width = Math.max(320, wrap.clientWidth);
-  const height = 300;
+  const width = Math.max(280, wrap.clientWidth);
+  const height = Math.max(180, svg.clientHeight || 300);
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
 
   const h = state.history;
