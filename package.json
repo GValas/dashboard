@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard web de suivi de portefeuille (actions, ETF, futures) avec données pseudo temps réel",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

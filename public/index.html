@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon portefeuille</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Mon portefeuille</h1>
+      <span class="live-badge" id="live-badge" title="Source des données">
+        <span class="live-dot" id="live-dot"></span>
+        <span id="live-label">Connexion…</span>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <span class="refresh-info">MAJ <span id="last-refresh">—</span> · auto 15 s</span>
+      <button class="btn btn-ghost" id="btn-refresh" title="Rafraîchir maintenant">⟳</button>
+      <button class="btn btn-ghost" id="btn-theme" title="Basculer clair / sombre">◐</button>
+      <button class="btn btn-primary" id="btn-add">+ Position</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tuiles de synthèse -->
+    <section class="tiles" id="tiles" aria-label="Synthèse du portefeuille">
+      <div class="tile">
+        <div class="tile-label">Valeur totale</div>
+        <div class="tile-value" id="tile-total">—</div>
+        <div class="tile-sub" id="tile-total-sub">converti en EUR</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Plus / moins-value latente</div>
+        <div class="tile-value" id="tile-pnl">—</div>
+        <div class="tile-sub" id="tile-pnl-pct">—</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Variation du jour</div>
+        <div class="tile-value" id="tile-day">—</div>
+        <div class="tile-sub" id="tile-day-pct">—</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Positions</div>
+        <div class="tile-value" id="tile-count">—</div>
+        <div class="tile-sub" id="tile-types">—</div>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <!-- Graphique de cours -->
+      <section class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h2 id="chart-title">—</h2>
+            <div class="chart-quote">
+              <span class="chart-price" id="chart-price">—</span>
+              <span class="chart-change" id="chart-change">—</span>
+            </div>
+          </div>
+          <div class="range-picker" id="range-picker" role="tablist" aria-label="Période">
+            <button data-range="1d" class="active" role="tab">1J</button>
+            <button data-range="5d" role="tab">5J</button>
+            <button data-range="1mo" role="tab">1M</button>
+            <button data-range="6mo" role="tab">6M</button>
+            <button data-range="1y" role="tab">1A</button>
+            <button data-range="5y" role="tab">5A</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <svg id="chart" role="img" aria-label="Historique du cours"></svg>
+          <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+        </div>
+      </section>
+
+      <!-- Répartition -->
+      <section class="card">
+        <div class="card-head"><h2>Répartition</h2></div>
+        <div class="alloc-section">
+          <h3>Par classe d'actifs</h3>
+          <div id="alloc-types"></div>
+          <h3>Par position</h3>
+          <div id="alloc-positions"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tableau des positions -->
+    <section class="card">
+      <div class="card-head"><h2>Positions</h2></div>
+      <div class="table-wrap">
+        <table id="positions-table">
+          <thead>
+            <tr>
+              <th>Symbole</th>
+              <th>Type</th>
+              <th class="num">Qté</th>
+              <th class="num">PRU</th>
+              <th class="num">Cours</th>
+              <th class="num">Var. jour</th>
+              <th class="num">Valeur (EUR)</th>
+              <th class="num">+/- value</th>
+              <th class="num">Poids</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="positions-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Formulaire ajout / édition -->
+  <dialog id="position-dialog">
+    <form id="position-form" method="dialog">
+      <h2 id="dialog-title">Ajouter une position</h2>
+      <label>
+        Symbole (Yahoo Finance)
+        <input name="symbol" id="f-symbol" required autocomplete="off"
+               placeholder="Ex. AAPL, CW8.PA, ES=F" spellcheck="false">
+        <div class="search-results" id="search-results" hidden></div>
+      </label>
+      <label>
+        Nom
+        <input name="name" id="f-name" placeholder="Rempli automatiquement">
+      </label>
+      <div class="form-row">
+        <label>
+          Type
+          <select name="type" id="f-type">
+            <option value="action">Action</option>
+            <option value="etf">ETF</option>
+            <option value="future">Future</option>
+          </select>
+        </label>
+        <label>
+          Quantité
+          <input name="quantity" id="f-quantity" type="number" step="any" required>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          PRU (prix de revient unitaire)
+          <input name="avgPrice" id="f-avgPrice" type="number" step="any" min="0" required>
+        </label>
+        <label>
+          Multiplicateur <small>(futures)</small>
+          <input name="multiplier" id="f-multiplier" type="number" step="any" min="0.000001" value="1">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancel">Annuler</button>
+        <button type="submit" class="btn btn-primary" id="btn-save">Enregistrer</button>
+      </div>
+      <p class="form-error" id="form-error" hidden></p>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

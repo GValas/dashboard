@@ -1,0 +1,4 @@
+node_modules/
+data/portfolio.json
+data/*.tmp
+.DS_Store
